@@ -528,11 +528,11 @@
       </section>
 
       <section class="section" id="background">
-        <h2 class="section-title">03. 관리자 권한 &amp; 이중 소리 0% 실행 가이드</h2>
+        <h2 class="section-title">03. 온디맨드 관리자 권한 &amp; 이중 소리 0% 실행 가이드</h2>
         <div class="card">
           <ul>
-            <li><strong>Windows 관리자 EXE &amp; 단일 실행 보호</strong>: <code>requireAdministrator</code> 권한과 <code>High</code> 오디오 우선순위를 적용해 1클릭으로 드라이버 EQ를 기록하며, 중복 실행(2개 창 동시 실행)을 자동 차단합니다.</li>
-            <li><strong>이중 소리(메아리) 0% 해결</strong>: 관리자 EXE에서 <strong>관리자 드라이버 직접 적용(EqualizerAPO)</strong>을 누르면 실시간 루프백을 자동 종료하고 Windows 드라이버 단에 필터만 주입해 소리가 절대 두 번 겹치지 않습니다. 실시간 캡처를 쓸 경우에도 자체 오디오 제외 및 가상 케이블(VB-Cable) 출력 분리를 안내합니다.</li>
+            <li><strong>SmartScreen 최소화 &amp; 단일 실행 보호</strong>: 기본 실행은 <code>asInvoker</code> 일반 권한으로 시작해 Windows 차단을 최소화하고, EqualizerAPO 드라이버 적용을 누를 때만 권한 승인을 요청하며 중복 실행을 자동 차단합니다.</li>
+            <li><strong>이중 소리(메아리) 0% 해결</strong>: <strong>관리자 드라이버 직접 적용(EqualizerAPO)</strong>을 누르면 실시간 루프백을 자동 종료하고 Windows 드라이버 단에 필터만 주입해 소리가 절대 두 번 겹치지 않습니다.</li>
             <li><strong>설정 전체 초기화</strong>: 콘솔 상단의 <code>설정 전체 초기화</code> 버튼으로 커스텀 게임·방향 보정 기록·EQ를 언제든 초기 상태로 되돌릴 수 있습니다.</li>
           </ul>
         </div>
@@ -542,12 +542,24 @@
         <h2 class="section-title">04. 자주 묻는 질문 및 문제 해결</h2>
         <div class="accordion-item open">
           <button type="button" class="accordion-btn">
+            <span>&quot;Windows의 PC 보호&quot; 경고 때문에 EXE 설치나 실행이 막혀요</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              유료 코드 서명 인증서가 없는 오픈소스 EXE는 Windows SmartScreen 경고가 뜰 수 있습니다. <strong>EXE 없이 100% 통과하려면</strong> <a href="./app/" style="color: var(--cyan)">웹 콘솔 바로 열기</a>로 접속해 Chrome/Edge 주소창의 <strong>앱 설치(PWA)</strong>를 누르세요. EXE를 직접 실행하려면 파일 <strong>우클릭 → 속성 → 차단 해제 체크</strong> 후 실행하세요.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-btn">
             <span>미리보기 창에서 display-capture 권한 오류가 날 때는 어떻게 하나요?</span>
             <span>+</span>
           </button>
           <div class="accordion-content">
             <div class="accordion-inner">
-              브라우저 보안 정책상 외부 사이트 프레임(iframe) 내부에서는 화면 오디오 캡처가 제한됩니다. 안내 카드의 <strong>새 탭(독립 창)에서 열기</strong> 버튼을 누르거나 GitHub Releases에서 <strong>Windows 관리자 EXE</strong>를 받아 실행하면 즉시 정상 캡처됩니다.
+              브라우저 보안 정책상 외부 사이트 프레임(iframe) 내부에서는 화면 오디오 캡처가 제한됩니다. 안내 카드의 <strong>새 탭(독립 창)에서 열기</strong> 버튼을 누르거나 GitHub Releases에서 <strong>Windows 포터블 EXE</strong>를 받아 실행하면 즉시 정상 캡처됩니다.
             </div>
           </div>
         </div>

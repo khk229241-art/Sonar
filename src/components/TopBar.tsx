@@ -1,5 +1,6 @@
 import React from 'react';
 import { AudioSourceMode } from '../types/audio';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type ActiveTab = 'console' | 'calibration' | 'background';
 
@@ -57,8 +58,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="shrink-0">
+        {/* Zone 3: Single Primary Action + Safe App Install */}
+        <div className="shrink-0 flex items-center gap-2.5">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={onToggleLiveCapture}

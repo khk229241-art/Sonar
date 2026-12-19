@@ -42,14 +42,16 @@ const pkg = {
     files: ['dist/**/*', 'main.cjs', 'preload.cjs', 'package.json'],
     win: {
       signAndEditExecutable: false,
-      requestedExecutionLevel: 'requireAdministrator',
+      requestedExecutionLevel: 'asInvoker',
+      artifactName: 'SonarPlay-Pro-${version}-Win64.${ext}',
       target: [
         { target: 'portable', arch: ['x64'] },
+        { target: 'zip', arch: ['x64'] },
         { target: 'nsis', arch: ['x64'] },
       ],
     },
     portable: {
-      requestExecutionLevel: 'admin',
+      requestExecutionLevel: 'user',
       artifactName: 'SonarPlay-Pro-${version}-Portable.${ext}',
     },
     nsis: {

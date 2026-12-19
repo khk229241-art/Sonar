@@ -4,6 +4,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
+const os = require('os');
+
 // Prevent two SonarPlay Pro instances from running simultaneously and causing double audio
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) {
@@ -41,6 +43,16 @@ function execPromise(cmd) {
   return new Promise((resolve) => {
     exec(cmd, { windowsHide: true }, (err, stdout) => {
       resolve({ ok: !err, stdout: stdout || '' });
+    });
+  });
+}
+
+function runElevatedCmd(cmdArgs) {
+  return new Promise((resolve) => {
+    const escaped = cmdArgs.replace(/'/g, "''");
+    const psCmd = `powershell -NoProfile -Command "Start-Process -FilePath 'cmd.exe' -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '/c ${escaped}'"`;
+    exec(psCmd, { windowsHide: true }, (err) => {
+      resolve(!err);
     });
   });
 }
@@ -96,36 +108,63 @@ function registerIpcHandlers() {
     };
   });
 
-  ipcMain.handle('sonar:apply-apo', (_event, configText) => {
+  ipcMain.handle('sonar:apply-apo', async (_event, configText) => {
+    if (!fs.existsSync(APO_CONFIG_DIR)) {
+      return {
+        ok: false,
+        error:
+          'EqualizerAPO가 설치되어 있지 않습니다 (C:\\Program Files\\EqualizerAPO). 설치 후 다시 적용하면 이중 소리 없이 0ms대로 작동합니다.',
+      };
+    }
     try {
-      if (!fs.existsSync(APO_CONFIG_DIR)) {
-        return {
-          ok: false,
-          error:
-            'EqualizerAPO가 설치되어 있지 않습니다 (C:\\Program Files\\EqualizerAPO). 설치 후 다시 적용하면 이중 소리 없이 0ms대로 작동합니다.',
-        };
-      }
       if (fs.existsSync(APO_CONFIG_FILE) && !fs.existsSync(APO_BACKUP_FILE)) {
         fs.copyFileSync(APO_CONFIG_FILE, APO_BACKUP_FILE);
       }
       fs.writeFileSync(APO_CONFIG_FILE, String(configText), 'utf8');
       return { ok: true, configPath: APO_CONFIG_FILE };
     } catch (err) {
+      if (process.platform === 'win32') {
+        const tmpFile = path.join(os.tmpdir(), `sonarplay-apo-${Date.now()}.txt`);
+        try {
+          fs.writeFileSync(tmpFile, String(configText), 'utf8');
+          const backupStep =
+            fs.existsSync(APO_CONFIG_FILE) && !fs.existsSync(APO_BACKUP_FILE)
+              ? `copy /Y "${APO_CONFIG_FILE}" "${APO_BACKUP_FILE}" && `
+              : '';
+          const elevated = await runElevatedCmd(`${backupStep}copy /Y "${tmpFile}" "${APO_CONFIG_FILE}"`);
+          try {
+            fs.unlinkSync(tmpFile);
+          } catch {
+            // ignore cleanup error
+          }
+          if (elevated) {
+            return { ok: true, configPath: APO_CONFIG_FILE };
+          }
+        } catch {
+          // fall through to error return
+        }
+      }
       return {
         ok: false,
-        error: err instanceof Error ? err.message : '관리자 권한으로 config.txt를 쓰지 못했습니다.',
+        error: err instanceof Error ? err.message : '관리자 권한 승인이 취소되었거나 config.txt를 쓰지 못했습니다.',
       };
     }
   });
 
-  ipcMain.handle('sonar:restore-apo', () => {
+  ipcMain.handle('sonar:restore-apo', async () => {
+    if (!fs.existsSync(APO_BACKUP_FILE)) {
+      return { ok: false, error: '저장된 백업 파일이 없습니다.' };
+    }
     try {
-      if (!fs.existsSync(APO_BACKUP_FILE)) {
-        return { ok: false, error: '저장된 백업 파일이 없습니다.' };
-      }
       fs.copyFileSync(APO_BACKUP_FILE, APO_CONFIG_FILE);
       return { ok: true };
     } catch (err) {
+      if (process.platform === 'win32') {
+        const elevated = await runElevatedCmd(`copy /Y "${APO_BACKUP_FILE}" "${APO_CONFIG_FILE}"`);
+        if (elevated) {
+          return { ok: true };
+        }
+      }
       return { ok: false, error: err instanceof Error ? err.message : '복원 중 오류가 발생했습니다.' };
     }
   });
