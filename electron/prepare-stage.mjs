@@ -35,10 +35,13 @@ const pkg = {
         { target: 'nsis', arch: ['x64'] },
       ],
     },
-    artifactName: 'SonarPlay-Pro-${version}-${target}.${ext}',
+    portable: {
+      artifactName: 'SonarPlay-Pro-${version}-Portable.${ext}',
+    },
     nsis: {
       oneClick: false,
       allowToChangeInstallationDirectory: true,
+      artifactName: 'SonarPlay-Pro-${version}-Setup.${ext}',
     },
   },
 };

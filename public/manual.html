@@ -4,134 +4,375 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SonarPlay Pro — 공식 HTML 사용 설명서</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --bg: #0b0e14;
         --panel: #131722;
+        --panel-alt: #0f141e;
         --border: #1e293b;
         --text: #f1f5f9;
         --muted: #94a3b8;
         --cyan: #22d3ee;
+        --cyan-strong: #06b6d4;
         --emerald: #34d399;
         --amber: #fbbf24;
       }
+
+      html.light {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --panel-alt: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --cyan: #0891b2;
+        --cyan-strong: #0e7490;
+        --emerald: #059669;
+        --amber: #d97706;
+      }
+
       * {
         box-sizing: border-box;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+        font-family: 'Noto Sans KR', system-ui, sans-serif;
         background: var(--bg);
         color: var(--text);
-        line-height: 1.65;
+        line-height: 1.68;
+        transition: background-color 220ms ease, color 220ms ease;
       }
-      .container {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 36px 24px 64px;
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: var(--cyan);
+        z-index: 60;
+        transition: width 80ms linear;
       }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding-bottom: 24px;
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
       }
-      .brand {
-        font-size: 20px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-      }
-      .nav-actions {
+
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 24px;
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
       }
+
+      .brand {
+        font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        overflow-x: auto;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+        transition: color 180ms ease, border-color 180ms ease;
+      }
+
+      .nav-links a.active,
+      .nav-links a:hover {
+        color: var(--cyan);
+        border-bottom-color: var(--cyan);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
       .btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         padding: 9px 16px;
         border-radius: 6px;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
-        transition: opacity 0.15s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, border-color 160ms ease;
       }
+
       .btn:hover {
-        opacity: 0.88;
+        transform: translateY(-1px);
       }
+
       .btn-primary {
-        background: var(--cyan);
-        color: #082f49;
+        background: var(--cyan-strong);
+        color: #ffffff;
       }
+
       .btn-secondary {
         background: var(--panel);
         color: var(--text);
+        border-color: var(--border);
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 36px 24px 72px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+        background: var(--panel);
         border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 36px;
       }
-      h1 {
-        font-size: 28px;
-        margin: 28px 0 10px;
-        letter-spacing: -0.02em;
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
       }
-      h2 {
-        font-size: 18px;
-        margin: 0 0 12px;
+
+      .hero-copy {
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .hero-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12px;
         color: var(--cyan);
       }
-      p.lead {
+
+      h1 {
+        font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+        font-size: clamp(26px, 3.2vw, 36px);
+        line-height: 1.22;
+        margin: 8px 0 12px;
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
         color: var(--muted);
-        margin: 0 0 28px;
+        margin: 0;
         font-size: 15px;
       }
-      .grid {
+
+      .hero-media {
+        position: relative;
+        min-height: 260px;
+        background: #080b10;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-media-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8, 11, 16, 0.85), rgba(8, 11, 16, 0.1));
+      }
+
+      .section {
+        margin-top: 36px;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-title {
+        font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+        font-size: 21px;
+        margin: 0 0 16px;
+      }
+
+      .grid-3 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 18px;
-        margin-bottom: 24px;
       }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 20px;
+      }
+
       .card {
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 10px;
+        padding: 22px;
+      }
+
+      .visual-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .visual-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .visual-card-body {
         padding: 20px;
       }
+
       .step-num {
-        font-family: ui-monospace, monospace;
+        font-family: 'IBM Plex Mono', monospace;
         color: var(--cyan);
         font-size: 12px;
         font-weight: 600;
         margin-bottom: 6px;
       }
+
+      h3 {
+        margin: 0 0 10px;
+        font-size: 17px;
+      }
+
       ul,
       ol {
         margin: 0;
         padding-left: 20px;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 14px;
       }
+
       li + li {
         margin-top: 8px;
       }
+
       code {
-        font-family: ui-monospace, monospace;
-        background: #080b10;
+        font-family: 'IBM Plex Mono', monospace;
+        background: var(--panel-alt);
         border: 1px solid var(--border);
         padding: 2px 6px;
         border-radius: 4px;
         font-size: 12px;
         color: var(--cyan);
       }
-      .warn {
-        border-color: rgba(251, 191, 36, 0.45);
+
+      /* Smooth Accordion */
+      .accordion-item {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
       }
-      .warn h2 {
-        color: var(--amber);
+
+      .accordion-item + .accordion-item {
+        margin-top: 10px;
       }
+
+      .accordion-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        padding: 16px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .accordion-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .accordion-item.open .accordion-content {
+        grid-template-rows: 1fr;
+      }
+
+      .accordion-inner {
+        overflow: hidden;
+        padding: 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .accordion-item.open .accordion-inner {
+        padding: 0 20px 18px;
+      }
+
       footer {
-        margin-top: 40px;
-        padding-top: 20px;
+        margin-top: 52px;
+        padding-top: 22px;
         border-top: 1px solid var(--border);
         font-size: 13px;
         color: var(--muted);
@@ -140,105 +381,245 @@
         justify-content: space-between;
         gap: 12px;
       }
+
       footer a {
         color: var(--cyan);
         text-decoration: none;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .section,
+        .accordion-content,
+        .btn {
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <div class="brand">SonarPlay Pro · 사용 설명서</div>
-        <div class="nav-actions">
-          <a class="btn btn-secondary" href="./index.html">앱 화면으로 이동</a>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">SonarPlay Pro</a>
+        <nav class="nav-links" aria-label="설명서 목차">
+          <a href="#quickstart" class="nav-link active">3단계 시작</a>
+          <a href="#games" class="nav-link">게임별 최적화</a>
+          <a href="#background" class="nav-link">초저지연 연결</a>
+          <a href="#faq" class="nav-link">문제 해결</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="themeToggle">테마 전환</button>
           <a
             class="btn btn-primary"
-            href="https://github.com/khk229241-art/Sonar/releases/latest"
+            href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Portable.exe"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Windows EXE 다운로드 (GitHub Releases)
+            EXE 바로 받기
           </a>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <h1>피시방 발소리 키우기 &amp; 360° 사운드플레이 가이드</h1>
-      <p class="lead">
-        델타 포스, 서든어택, 발로란트, 배틀그라운드, CS2 등 모든 PC 게임의 발소리와 총소리를 실시간 초저지연으로 분리하고 내 귀에 맞게 자동 최적화하는 방법입니다.
-      </p>
+    <main class="container" id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div>
+            <div class="hero-kicker">PC방 발소리 키우기 · 360° 방향 인식 자동 보정</div>
+            <h1>어떤 FPS 게임에서도 적의 발소리 위치를 먼저 듣다</h1>
+            <p class="lead">
+              델타 포스, 서든어택, 발로란트, 배틀그라운드, CS2, 타르코프 등 모든 PC 게임의 발소리와 장전음은 증폭하고 총성 폭음은 1ms 순간 압축으로 억제합니다.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Portable.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              무설치 포터블 EXE 다운로드
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Setup.exe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Windows 설치 버전 (Setup.exe)
+            </a>
+            <a class="btn btn-secondary" href="./index.html">웹 앱 바로 열기</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="./src/assets/images/hero_tactical_headset_1797688405048.jpg"
+            alt="SonarPlay Pro 게이밍 헤드셋"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-media-scrim"></div>
+        </div>
+      </section>
 
-      <div class="grid">
+      <section class="section visible" id="quickstart">
+        <h2 class="section-title">01. 초보자도 1분 만에 끝내는 3단계 시작</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">STEP 01</div>
+            <h3>내 게임 프리셋 선택</h3>
+            <p style="margin: 0; color: var(--muted); font-size: 14px">
+              <strong>모든 게임 공통</strong>을 고르거나 <strong>델타 포스</strong>·<strong>서든어택</strong>·<strong>발로란트</strong>·<strong>배틀그라운드</strong> 전용 프리셋을 선택하세요. <code>+ 내 게임 추가</code>로 원하는 게임을 직접 저장할 수도 있습니다.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">STEP 02</div>
+            <h3>실시간 게임 오디오 연결</h3>
+            <p style="margin: 0; color: var(--muted); font-size: 14px">
+              Windows EXE 실행 또는 웹 앱 독립 창에서 <strong>실시간 게임 소리 연결</strong>을 누르고 전체 화면과 <strong>시스템 오디오 공유</strong>를 선택하면 게임 뒤 백그라운드에서도 즉시 동작합니다.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">STEP 03</div>
+            <h3>360° 화면 돌려 내 귀 보정</h3>
+            <p style="margin: 0; color: var(--muted); font-size: 14px">
+              <strong>360° 방향 인식 보정</strong> 탭에서 들리는 소리 쪽으로 화면을 돌린 뒤 <code>Space</code>로 확정하세요. 앞뒤 혼동률과 좌우 편향을 계산해 내 귀 맞춤 EQ를 자동 적용합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <h2 class="section-title">02. 주요 게임별 사운드플레이 최적화 설계</h2>
+        <div class="grid-2">
+          <div class="visual-card">
+            <img
+              src="./src/assets/images/sonar_app_emblem_1797688404831.jpg"
+              alt="360도 소나 방향 인식 엔진"
+              referrerpolicy="no-referrer"
+            />
+            <div class="visual-card-body">
+              <h3>델타 포스 · 서든어택 · 발로란트 · 배그 맞춤 커브</h3>
+              <ul>
+                <li><strong>델타 포스</strong>: 전차·포격 등 75~520Hz 저중역 웅웅거림을 억제하고 건물 침투 발소리를 분리합니다.</li>
+                <li><strong>서든어택</strong>: 3.2kHz 고스트스텝·무기 스왑·재장전 금속음을 강조하고 TRG/AK 총성을 1ms 리미터로 제어합니다.</li>
+                <li><strong>발로란트 / 배그 / 타르코프</strong>: 스킬·교전 중 후방 뒤치기와 풀숲 미세 스텝을 선명하게 끌어올립니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <img
+              src="./src/assets/images/acoustic_chamber_panel_1797688404767.jpg"
+              alt="Windows EqualizerAPO 초저지연 커널 적용"
+              referrerpolicy="no-referrer"
+            />
+            <div class="visual-card-body">
+              <h3>Windows 시스템 전역 &lt;1ms 커널 적용 (EqualizerAPO)</h3>
+              <ol>
+                <li>360° 방향 보정 완료 후 <strong>Windows EqualizerAPO 파일 저장 (.txt)</strong> 버튼을 누릅니다.</li>
+                <li>EqualizerAPO의 <code>C:\Program Files\EqualizerAPO\config\config.txt</code>에 붙여넣습니다.</li>
+                <li>앱을 켜두지 않아도 Windows 오디오 드라이버 단계에서 1ms 미만 지연으로 모든 게임에 상시 적용됩니다.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="background">
+        <h2 class="section-title">03. 초저지연 백그라운드 실행 가이드</h2>
         <div class="card">
-          <div class="step-num">STEP 01</div>
-          <h2>게임 프리셋 선택</h2>
-          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
-            상단 프리셋 바에서 플레이할 게임(<strong>델타 포스</strong>, <strong>서든어택</strong>, <strong>발로란트</strong>, <strong>배틀그라운드</strong> 등)을 선택하세요. 목록에 없는 게임은 <strong>모든 게임 공통</strong>을 고르거나 <strong>+ 내 게임 추가</strong>로 이름을 직접 저장할 수 있습니다.
-          </p>
+          <ul>
+            <li><strong>Windows EXE 데스크톱 앱</strong>: <code>backgroundThrottling: false</code>로 창을 최소화해 게임 전체 화면 뒤에 두어도 오디오 스레드가 절전되지 않습니다.</li>
+            <li><strong>이중 소리(메아리) 방지</strong>: Windows 볼륨 믹서에서 게임 원본 음량을 줄이거나 가상 오디오 케이블(VB-Cable)을 통해 SonarPlay Pro로만 출력되게 맞추세요.</li>
+            <li><strong>설정 전체 초기화</strong>: 콘솔 상단의 <code>설정 전체 초기화</code> 버튼으로 커스텀 게임·방향 보정 기록·EQ를 언제든 초기 상태로 되돌릴 수 있습니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2 class="section-title">04. 자주 묻는 질문 및 문제 해결</h2>
+        <div class="accordion-item open">
+          <button type="button" class="accordion-btn">
+            <span>미리보기 창에서 display-capture 권한 오류가 날 때는 어떻게 하나요?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              브라우저 보안 정책상 외부 사이트 프레임(iframe) 내부에서는 화면 오디오 캡처가 제한됩니다. 안내 카드의 <strong>새 탭(독립 창)에서 열기</strong> 버튼을 누르거나 GitHub Releases에서 <strong>Windows EXE</strong>를 받아 실행하면 즉시 정상 캡처됩니다.
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="step-num">STEP 02</div>
-          <h2>실시간 게임 오디오 연결</h2>
-          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
-            <strong>1. 실시간 게임 소리 연결</strong> 버튼을 누르고 공유 창에서 <strong>전체 화면</strong>(또는 게임 창) 선택 후 <strong>시스템 오디오 공유</strong>를 체크하세요. EXE 버전에서는 창을 최소화해도 백그라운드 스레드에서 지연 없이 돌아갑니다.
-          </p>
+        <div class="accordion-item">
+          <button type="button" class="accordion-btn">
+            <span>블루투스 헤드셋 착용 시 좌우 방향감이 사라져요</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              Windows가 블루투스 마이크를 동시에 사용하면 16kHz 모노 통화 모드(<code>Hands-Free AG Audio</code>)로 전환됩니다. Windows 소리 설정에서 Hands-Free 녹음/재생 장치를 끄고 <strong>Stereo</strong> 재생 장치만 사용하세요.
+            </div>
+          </div>
         </div>
-
-        <div class="card">
-          <div class="step-num">STEP 03</div>
-          <h2>360° 화면 돌려 내 귀 보정</h2>
-          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
-            <strong>360° 방향 인식 보정</strong> 탭에서 <strong>6라운드 자동 보정 시작</strong>을 누르세요. 들리는 소리 방향으로 마우스/드래그/A·D 키로 화면을 돌린 뒤 <code>Space</code>로 확정하면 앞뒤 귓바퀴 단서와 좌우 밸런스가 자동 최적화됩니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 18px">
-        <h2>실전 게임별 추천 사운드플레이 세팅</h2>
-        <ul>
-          <li>
-            <strong>델타 포스 (Delta Force)</strong>: 전차·포격 등 75Hz~520Hz 저중역 웅웅거림을 강하게 깎고 3.2kHz 건물 침투 발소리를 증폭합니다.
-          </li>
-          <li>
-            <strong>서든어택 (Sudden Attack)</strong>: 3.2kHz 고스트스텝·폭탄 설치·무기 스왑 금속음을 최대화하고 TRG/AK 단발 폭음을 1ms 리미터로 제어합니다.
-          </li>
-          <li>
-            <strong>발로란트 / CS2 / 배틀그라운드 / 타르코프</strong>: 각 게임 교전 환경에 맞춰 총성 압축률과 좌우 M/S 공간 분리폭이 프리셋에 최적화되어 있습니다.
-          </li>
-        </ul>
-      </div>
-
-      <div class="card" style="margin-bottom: 18px">
-        <h2>Windows 시스템 전역 &lt;1ms 초저지연 적용 (EqualizerAPO)</h2>
-        <ol>
-          <li>SonarPlay Pro에서 <strong>360° 방향 인식 보정</strong>을 완료해 내 귀 맞춤 커브를 생성합니다.</li>
-          <li>콘솔 우측의 <strong>Windows EqualizerAPO 파일 저장 (.txt)</strong> 버튼을 눌러 <code>SonarPlay_Pro_APO.txt</code>를 내려받습니다.</li>
-          <li>EqualizerAPO 설치 폴더(<code>C:\Program Files\EqualizerAPO\config\config.txt</code>)에 내용을 붙여넣으면 브라우저를 켜두지 않아도 1ms 미만 지연으로 모든 게임에 상시 적용됩니다.</li>
-        </ol>
-      </div>
-
-      <div class="card warn">
-        <h2>주의사항 및 문제 해결</h2>
-        <ul>
-          <li>
-            <strong>소리가 두 번(메아리처럼) 들릴 때</strong>: Windows 볼륨 믹서에서 게임 원본 소리를 음소거하거나 낮추고, SonarPlay Pro의 출력만 이어폰으로 들리게 설정하세요.
-          </li>
-          <li>
-            <strong>블루투스 이어폰 방향감이 이상할 때</strong>: Windows 소리 설정에서 <code>Hands-Free AG Audio</code> 장치를 비활성화하고 <code>Stereo</code> 재생 장치만 사용하세요.
-          </li>
-        </ul>
-      </div>
+      </section>
 
       <footer>
-        <span>SonarPlay Pro · Precision Tactical Soundplay</span>
+        <span>SonarPlay Pro · 초저지연 사운드플레이 매뉴얼</span>
         <span>
-          저장소:
+          <a href="https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest" target="_blank" rel="noopener noreferrer">
+            GitHub Releases EXE
+          </a>
+          ·
           <a href="https://github.com/khk229241-art/Sonar" target="_blank" rel="noopener noreferrer">
-            github.com/khk229241-art/Sonar
+            GitHub 저장소
           </a>
         </span>
       </footer>
-    </div>
+    </main>
+
+    <script>
+      // Scroll progress + active nav highlighting
+      const progressBar = document.getElementById('progressBar');
+      const sections = Array.from(document.querySelectorAll('.section'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              const id = entry.target.id;
+              navLinks.forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      sections.forEach((s) => observer.observe(s));
+
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        progressBar.style.width = pct + '%';
+      });
+
+      // Accordion toggles
+      document.querySelectorAll('.accordion-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('light');
+      });
+    </script>
   </body>
 </html>

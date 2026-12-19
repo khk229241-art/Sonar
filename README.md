@@ -4,8 +4,10 @@
 
 ## 바로가기 링크
 
-- **Windows EXE 다운로드 (Releases)**: [https://github.com/khk229241-art/Sonar/releases/latest](https://github.com/khk229241-art/Sonar/releases/latest)
-- **HTML 사용 설명서 (GitHub Pages)**: [https://khk229241-art.github.io/Sonar/manual.html](https://khk229241-art.github.io/Sonar/manual.html)
+- **무설치 포터블 Windows EXE**: [SonarPlay-Pro-1.0.0-Portable.exe](https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Portable.exe)
+- **설치형 Windows EXE**: [SonarPlay-Pro-1.0.0-Setup.exe](https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Setup.exe)
+- **릴리스 전체 보기**: [https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest](https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest)
+- **HTML 사용 설명서 (GitHub Pages)**: [https://khk229241-art.github.io/Sonar/manual.html](https://khk229241-art.github.io/Sonar/manual.html) *(저장소 Settings → Pages → Source: Deploy from a branch / `gh-pages` 활성화 시)*
 - **HTML 사용 설명서 (미리보기 링크)**: [https://htmlpreview.github.io/?https://github.com/khk229241-art/Sonar/blob/main/public/manual.html](https://htmlpreview.github.io/?https://github.com/khk229241-art/Sonar/blob/main/public/manual.html)
 
 ## 주요 기능
