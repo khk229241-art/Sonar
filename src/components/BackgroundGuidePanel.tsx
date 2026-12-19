@@ -6,6 +6,7 @@ import {
   Cpu,
   Download,
   ExternalLink,
+  FileText,
   Headphones,
   Radio,
   RotateCcw,
@@ -133,31 +134,50 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
             EXE + 설명서 ZIP 받기
           </a>
           <a
+            href="./manual.pdf"
+            download="SonarPlay-Pro-Manual.pdf"
+            className="px-3.5 py-2 text-xs font-semibold rounded-md border border-cyan-500/50 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            PDF 설명서 다운로드
+          </a>
+          <a
             href="./manual.html"
             target="_blank"
             rel="noopener noreferrer"
             className="px-3.5 py-2 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-200 hover:border-slate-500 transition-colors whitespace-nowrap"
           >
-            HTML 설명서
+            웹 설명서 (HTML)
           </a>
         </div>
       </div>
 
       {!desktop && (
-        <div className="bg-[#131722] border border-cyan-500/35 rounded-lg p-5 space-y-2.5 text-xs text-slate-300">
+        <div className="bg-[#131722] border border-cyan-500/35 rounded-lg p-5 space-y-3 text-xs text-slate-300">
           <div className="flex items-center gap-2 text-sm font-semibold text-cyan-200">
             <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
-            Windows의 PC 보호(SmartScreen) 때문에 EXE 실행·설치가 막히나요?
+            Windows의 PC 보호(SmartScreen) 및 백신 일시 해제 &amp; 다시 켜기 방법
           </div>
           <p className="leading-relaxed text-slate-400">
-            유료 디지털 코드 서명 인증서가 없는 개인·오픈소스 EXE 파일은 Windows가 자동으로 <strong>Windows의 PC 보호</strong> 경고를 띄우며 설치를 제한할 수 있습니다. 아래 두 가지 중 편한 방법을 사용하세요.
+            오픈소스 EXE 파일은 첫 실행 시 Windows Defender SmartScreen(&quot;Windows의 PC 보호&quot;) 경고가 뜰 수 있습니다. 아래 3가지 방법 중 하나를 선택하세요.
           </p>
-          <ul className="space-y-1.5 text-slate-300 list-disc pl-5">
+          <ul className="space-y-2 text-slate-300 list-disc pl-5">
             <li>
-              <strong>방법 1 (EXE 없이 100% 통과 · 가장 안전)</strong>: Edge 또는 Chrome에서 <a href={standaloneAppUrl} target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">새 탭(독립 창)</a>으로 연 뒤 주소창 오른쪽 <strong>앱 설치(PWA)</strong> 버튼을 누르면 EXE 다운로드·SmartScreen 경고 없이 바탕화면 데스크톱 앱으로 설치됩니다. EqualizerAPO가 필요하다면 아래 <code>config.txt 다운로드</code>만 받아 넣으면 됩니다.
+              <strong>방법 1 (가장 안전 · 권장)</strong>: 내려받은 파일 <strong>우클릭 → [속성] → 하단 &quot;차단 해제(K)&quot; 체크 → [확인]</strong> 후 실행하거나, 경고 창에서 <strong>[추가 정보] → [실행]</strong>을 누르세요. (PowerShell: <code>Unblock-File .\SonarPlay-Pro-1.0.0-Portable.exe</code>)
             </li>
             <li>
-              <strong>방법 2 (포터블 EXE 차단 해제)</strong>: 내려받은 <code>SonarPlay-Pro-1.0.0-Portable.exe</code> 파일을 <strong>우클릭 → 속성 → 하단 &quot;차단 해제&quot; 체크 → 확인</strong> 후 실행하거나, 경고 창에서 <strong>추가 정보 → 실행</strong>을 누르세요. (이번 EXE는 일반 권한 <code>asInvoker</code>로 실행되어 불필요한 차단을 줄이고, EqualizerAPO 적용 버튼을 누를 때만 권한을 확인합니다.)
+              <strong>방법 2 (CMD 관리자 권한으로 SmartScreen 일시 끄기 &amp; 다시 켜기)</strong>:
+              <br />
+              <span className="text-slate-400">• 일시 끄기: </span><code className="text-cyan-300 select-all">reg add &quot;HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer&quot; /v &quot;SmartScreenEnabled&quot; /t REG_SZ /d &quot;Off&quot; /f</code>
+              <br />
+              <span className="text-slate-400">• 다시 켜기(복원): </span><code className="text-emerald-300 select-all">reg add &quot;HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer&quot; /v &quot;SmartScreenEnabled&quot; /t REG_SZ /d &quot;RequireAdmin&quot; /f</code>
+            </li>
+            <li>
+              <strong>방법 3 (PowerShell 관리자 권한으로 실시간 감시 일시 끄기 &amp; 다시 켜기)</strong>:
+              <br />
+              <span className="text-slate-400">• 실시간 감시 끄기: </span><code className="text-cyan-300 select-all">Set-MpPreference -DisableRealtimeMonitoring $true</code>
+              <br />
+              <span className="text-slate-400">• 실시간 감시 다시 켜기(복원): </span><code className="text-emerald-300 select-all">Set-MpPreference -DisableRealtimeMonitoring $false</code>
             </li>
           </ul>
         </div>
