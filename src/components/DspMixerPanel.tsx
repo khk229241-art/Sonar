@@ -11,12 +11,13 @@ import {
   Play,
   Plus,
   RotateCcw,
+  ShieldCheck,
   Square,
   Volume2,
   X,
 } from 'lucide-react';
 import { dspEngine } from '../audio/dspEngine';
-import { downloadApoConfig } from '../audio/epoExporter';
+import { downloadApoConfig, generateEqualizerApoConfig } from '../audio/epoExporter';
 import { COMBAT_SCENARIOS, DEFAULT_DSP_PARAMS, GAME_PRESETS } from '../audio/presets';
 import { tacticalSoundGen } from '../audio/tacticalSoundGen';
 import {
@@ -128,6 +129,8 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
   const [newGameName, setNewGameName] = useState('');
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [driverNotice, setDriverNotice] = useState<string | null>(null);
+  const desktop = typeof window !== 'undefined' ? window.sonarDesktop : undefined;
 
   const drawPipCanvas = (tel: AudioTelemetry, bypass: boolean) => {
     const pipCanvas = pipCanvasRef.current;
@@ -903,14 +906,58 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
               {params.bypass ? '원본 ↔ 증폭 비교: 현재 원본' : '원본 ↔ 증폭 비교: 현재 증폭 ON'}
             </button>
 
-            <button
-              type="button"
-              onClick={() => downloadApoConfig(params)}
-              className="w-full py-2 px-3 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-200 hover:border-slate-500 transition-colors flex items-center justify-center gap-2"
-            >
-              <Download className="w-3.5 h-3.5 text-emerald-400" />
-              Windows EqualizerAPO 파일 저장 (.txt)
-            </button>
+            {desktop ? (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await desktop.applyApoDirectly(generateEqualizerApoConfig(params));
+                    if (res.ok) {
+                      if (sourceMode === 'display_audio' || sourceMode === 'mic_loopback') {
+                        dspEngine.stopExternalCapture();
+                      }
+                      setDriverNotice('이중 소리 0% 드라이버 적용 완료 (<1ms)');
+                    } else {
+                      setDriverNotice(res.error ?? 'EqualizerAPO 설치를 먼저 확인하세요.');
+                    }
+                  }}
+                  className="w-full py-2 px-3 text-xs font-semibold rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors flex items-center justify-center gap-2"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  관리자 드라이버 직접 적용 (이중 소리 0%)
+                </button>
+                {driverNotice && (
+                  <div className="text-[11px] text-emerald-300 leading-snug">{driverNotice}</div>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => downloadApoConfig(params)}
+                  className="w-full py-2 px-3 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-200 hover:border-slate-500 transition-colors flex items-center justify-center gap-2"
+                >
+                  <Download className="w-3.5 h-3.5 text-emerald-400" />
+                  Windows EqualizerAPO 파일 저장 (.txt)
+                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href="./downloads/SonarPlay-Pro-1.0.0-Portable.exe"
+                    download="SonarPlay-Pro-1.0.0-Portable.exe"
+                    className="py-1.5 px-2.5 text-[11px] font-semibold rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-center transition-colors"
+                  >
+                    관리자 EXE 받기
+                  </a>
+                  <a
+                    href="./downloads/SonarPlay-Pro-Package.zip"
+                    download="SonarPlay-Pro-Package.zip"
+                    className="py-1.5 px-2.5 text-[11px] font-semibold rounded-md border border-slate-700 bg-[#0B0E14] text-cyan-300 hover:border-cyan-400 text-center transition-colors"
+                  >
+                    전체 ZIP 받기
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

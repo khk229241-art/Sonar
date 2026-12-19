@@ -3,12 +3,23 @@ import path from 'path';
 
 fs.rmSync('electron-stage', { recursive: true, force: true });
 fs.mkdirSync('electron-stage', { recursive: true });
-fs.cpSync('dist', path.join('electron-stage', 'dist'), { recursive: true });
+fs.cpSync('dist', path.join('electron-stage', 'dist'), {
+  recursive: true,
+  filter: (src) => !src.includes(`${path.sep}downloads`) && !src.endsWith('/downloads'),
+});
 fs.copyFileSync(path.join('electron', 'main.cjs'), path.join('electron-stage', 'main.cjs'));
+fs.copyFileSync(path.join('electron', 'preload.cjs'), path.join('electron-stage', 'preload.cjs'));
 
-const electronVer = JSON.parse(
-  fs.readFileSync(path.join('node_modules', 'electron', 'package.json'), 'utf8')
-).version;
+let electronVer = '35.1.5';
+for (const candidate of [
+  path.join('node_modules', 'electron', 'package.json'),
+  '/tmp/eb-pack/node_modules/electron/package.json',
+]) {
+  if (fs.existsSync(candidate)) {
+    electronVer = JSON.parse(fs.readFileSync(candidate, 'utf8')).version;
+    break;
+  }
+}
 
 const pkg = {
   name: 'sonarplay-pro',
@@ -22,20 +33,23 @@ const pkg = {
   build: {
     appId: 'com.sonarplay.pro',
     productName: 'SonarPlay Pro',
+    electronVersion: electronVer,
     npmRebuild: false,
     nodeGypRebuild: false,
     directories: {
       output: '../release',
     },
-    files: ['dist/**/*', 'main.cjs', 'package.json'],
+    files: ['dist/**/*', 'main.cjs', 'preload.cjs', 'package.json'],
     win: {
       signAndEditExecutable: false,
+      requestedExecutionLevel: 'requireAdministrator',
       target: [
         { target: 'portable', arch: ['x64'] },
         { target: 'nsis', arch: ['x64'] },
       ],
     },
     portable: {
+      requestExecutionLevel: 'admin',
       artifactName: 'SonarPlay-Pro-${version}-Portable.${ext}',
     },
     nsis: {

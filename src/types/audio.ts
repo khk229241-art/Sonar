@@ -95,3 +95,37 @@ export interface HearingProfile {
   recommendedAdjustments: string[];
   appliedParams: DspParams;
 }
+
+export interface SonarApoStatus {
+  installed: boolean;
+  hasBackup: boolean;
+  hasConfigurator?: boolean;
+  isAdmin?: boolean;
+  hasVbCable?: boolean;
+  configPath: string;
+}
+
+export interface SonarActionResult {
+  ok: boolean;
+  error?: string;
+  configPath?: string;
+}
+
+export interface SonarDesktopBridge {
+  isDesktop: boolean;
+  checkApoStatus: () => Promise<SonarApoStatus>;
+  applyApoDirectly: (configText: string) => Promise<SonarActionResult>;
+  restoreApoBackup: () => Promise<SonarActionResult>;
+  openSoundSettings: () => Promise<SonarActionResult>;
+  openAppVolume: () => Promise<SonarActionResult>;
+  openVolumeMixer: () => Promise<SonarActionResult>;
+  openApoConfigurator: () => Promise<SonarActionResult>;
+  openExternalUrl: (url: string) => Promise<SonarActionResult>;
+  elevateAudioPriority: () => Promise<SonarActionResult>;
+}
+
+declare global {
+  interface Window {
+    sonarDesktop?: SonarDesktopBridge;
+  }
+}

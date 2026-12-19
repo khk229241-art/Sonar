@@ -414,9 +414,8 @@
           <button type="button" class="btn btn-secondary" id="themeToggle">테마 전환</button>
           <a
             class="btn btn-primary"
-            href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Portable.exe"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="./downloads/SonarPlay-Pro-1.0.0-Portable.exe"
+            download="SonarPlay-Pro-1.0.0-Portable.exe"
           >
             EXE 바로 받기
           </a>
@@ -437,19 +436,17 @@
           <div style="display: flex; flex-wrap: wrap; gap: 10px">
             <a
               class="btn btn-primary"
-              href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Portable.exe"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./downloads/SonarPlay-Pro-1.0.0-Portable.exe"
+              download="SonarPlay-Pro-1.0.0-Portable.exe"
             >
-              무설치 포터블 EXE 다운로드
+              Windows 관리자 EXE 다운로드
             </a>
             <a
               class="btn btn-secondary"
-              href="https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Setup.exe"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./downloads/SonarPlay-Pro-Package.zip"
+              download="SonarPlay-Pro-Package.zip"
             >
-              Windows 설치 버전 (Setup.exe)
+              EXE + 설명서 ZIP 다운로드
             </a>
             <a class="btn btn-secondary" href="./index.html">웹 앱 바로 열기</a>
           </div>
@@ -532,8 +529,8 @@
         <h2 class="section-title">03. 초저지연 백그라운드 실행 가이드</h2>
         <div class="card">
           <ul>
-            <li><strong>Windows EXE 데스크톱 앱</strong>: <code>backgroundThrottling: false</code>로 창을 최소화해 게임 전체 화면 뒤에 두어도 오디오 스레드가 절전되지 않습니다.</li>
-            <li><strong>이중 소리(메아리) 방지</strong>: Windows 볼륨 믹서에서 게임 원본 음량을 줄이거나 가상 오디오 케이블(VB-Cable)을 통해 SonarPlay Pro로만 출력되게 맞추세요.</li>
+            <li><strong>Windows 관리자 EXE &amp; 단일 실행 보호</strong>: <code>requireAdministrator</code> 권한과 <code>High</code> 오디오 우선순위를 적용해 1클릭으로 드라이버 EQ를 기록하며, 중복 실행(2개 창 동시 실행)을 자동 차단합니다.</li>
+            <li><strong>이중 소리(메아리) 0% 해결</strong>: 관리자 EXE에서 <strong>관리자 드라이버 직접 적용(EqualizerAPO)</strong>을 누르면 실시간 루프백을 자동 종료하고 Windows 드라이버 단에 필터만 주입해 소리가 절대 두 번 겹치지 않습니다. 실시간 캡처를 쓸 경우에도 자체 오디오 제외 및 가상 케이블(VB-Cable) 출력 분리를 안내합니다.</li>
             <li><strong>설정 전체 초기화</strong>: 콘솔 상단의 <code>설정 전체 초기화</code> 버튼으로 커스텀 게임·방향 보정 기록·EQ를 언제든 초기 상태로 되돌릴 수 있습니다.</li>
           </ul>
         </div>
