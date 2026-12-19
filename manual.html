@@ -322,7 +322,6 @@
         color: var(--cyan);
       }
 
-      /* Smooth Accordion */
       .accordion-item {
         background: var(--panel);
         border: 1px solid var(--border);
@@ -407,7 +406,7 @@
         <nav class="nav-links" aria-label="설명서 목차">
           <a href="#quickstart" class="nav-link active">3단계 시작</a>
           <a href="#games" class="nav-link">게임별 최적화</a>
-          <a href="#background" class="nav-link">초저지연 연결</a>
+          <a href="#background" class="nav-link">이중 소리 0%</a>
           <a href="#faq" class="nav-link">문제 해결</a>
         </nav>
         <div class="topbar-actions">
@@ -441,7 +440,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              무설치 포터블 EXE 다운로드
+              Windows 관리자 포터블 EXE 다운로드
             </a>
             <a
               class="btn btn-secondary"
@@ -451,12 +450,12 @@
             >
               Windows 설치 버전 (Setup.exe)
             </a>
-            <a class="btn btn-secondary" href="./index.html">웹 앱 바로 열기</a>
+            <a class="btn btn-secondary" href="./app/">웹 콘솔 바로 열기</a>
           </div>
         </div>
         <div class="hero-media">
           <img
-            src="./src/assets/images/hero_tactical_headset_1797688405048.jpg"
+            src="./images/hero_tactical_headset_1797688405048.jpg"
             alt="SonarPlay Pro 게이밍 헤드셋"
             referrerpolicy="no-referrer"
           />
@@ -478,7 +477,7 @@
             <div class="step-num">STEP 02</div>
             <h3>실시간 게임 오디오 연결</h3>
             <p style="margin: 0; color: var(--muted); font-size: 14px">
-              Windows EXE 실행 또는 웹 앱 독립 창에서 <strong>실시간 게임 소리 연결</strong>을 누르고 전체 화면과 <strong>시스템 오디오 공유</strong>를 선택하면 게임 뒤 백그라운드에서도 즉시 동작합니다.
+              Windows 관리자 EXE 또는 웹 앱 독립 창에서 <strong>실시간 게임 소리 연결</strong>을 누르고 전체 화면과 <strong>시스템 오디오 공유</strong>를 선택하면 게임 뒤 백그라운드에서도 즉시 동작합니다.
             </p>
           </div>
           <div class="card">
@@ -496,7 +495,7 @@
         <div class="grid-2">
           <div class="visual-card">
             <img
-              src="./src/assets/images/sonar_app_emblem_1797688404831.jpg"
+              src="./images/sonar_app_emblem_1797688404831.jpg"
               alt="360도 소나 방향 인식 엔진"
               referrerpolicy="no-referrer"
             />
@@ -512,16 +511,16 @@
 
           <div class="visual-card">
             <img
-              src="./src/assets/images/acoustic_chamber_panel_1797688404767.jpg"
+              src="./images/acoustic_chamber_panel_1797688404767.jpg"
               alt="Windows EqualizerAPO 초저지연 커널 적용"
               referrerpolicy="no-referrer"
             />
             <div class="visual-card-body">
-              <h3>Windows 시스템 전역 &lt;1ms 커널 적용 (EqualizerAPO)</h3>
+              <h3>Windows 관리자 &lt;1ms 커널 적용 (EqualizerAPO)</h3>
               <ol>
-                <li>360° 방향 보정 완료 후 <strong>Windows EqualizerAPO 파일 저장 (.txt)</strong> 버튼을 누릅니다.</li>
-                <li>EqualizerAPO의 <code>C:\Program Files\EqualizerAPO\config\config.txt</code>에 붙여넣습니다.</li>
-                <li>앱을 켜두지 않아도 Windows 오디오 드라이버 단계에서 1ms 미만 지연으로 모든 게임에 상시 적용됩니다.</li>
+                <li>360° 방향 보정 완료 후 EXE에서 <strong>관리자 드라이버 직접 적용</strong>을 누릅니다.</li>
+                <li><code>C:\Program Files\EqualizerAPO\config\config.txt</code>가 자동 백업·적용됩니다.</li>
+                <li>별도 재생 스트림 없이 Windows 오디오 드라이버 단계에서 이중 소리 0%·1ms 미만으로 작동합니다.</li>
               </ol>
             </div>
           </div>
@@ -529,11 +528,11 @@
       </section>
 
       <section class="section" id="background">
-        <h2 class="section-title">03. 초저지연 백그라운드 실행 가이드</h2>
+        <h2 class="section-title">03. 관리자 권한 &amp; 이중 소리 0% 실행 가이드</h2>
         <div class="card">
           <ul>
-            <li><strong>Windows EXE 데스크톱 앱</strong>: <code>backgroundThrottling: false</code>로 창을 최소화해 게임 전체 화면 뒤에 두어도 오디오 스레드가 절전되지 않습니다.</li>
-            <li><strong>이중 소리(메아리) 방지</strong>: Windows 볼륨 믹서에서 게임 원본 음량을 줄이거나 가상 오디오 케이블(VB-Cable)을 통해 SonarPlay Pro로만 출력되게 맞추세요.</li>
+            <li><strong>Windows 관리자 EXE &amp; 단일 실행 보호</strong>: <code>requireAdministrator</code> 권한과 <code>High</code> 오디오 우선순위를 적용해 1클릭으로 드라이버 EQ를 기록하며, 중복 실행(2개 창 동시 실행)을 자동 차단합니다.</li>
+            <li><strong>이중 소리(메아리) 0% 해결</strong>: 관리자 EXE에서 <strong>관리자 드라이버 직접 적용(EqualizerAPO)</strong>을 누르면 실시간 루프백을 자동 종료하고 Windows 드라이버 단에 필터만 주입해 소리가 절대 두 번 겹치지 않습니다. 실시간 캡처를 쓸 경우에도 자체 오디오 제외 및 가상 케이블(VB-Cable) 출력 분리를 안내합니다.</li>
             <li><strong>설정 전체 초기화</strong>: 콘솔 상단의 <code>설정 전체 초기화</code> 버튼으로 커스텀 게임·방향 보정 기록·EQ를 언제든 초기 상태로 되돌릴 수 있습니다.</li>
           </ul>
         </div>
@@ -548,7 +547,7 @@
           </button>
           <div class="accordion-content">
             <div class="accordion-inner">
-              브라우저 보안 정책상 외부 사이트 프레임(iframe) 내부에서는 화면 오디오 캡처가 제한됩니다. 안내 카드의 <strong>새 탭(독립 창)에서 열기</strong> 버튼을 누르거나 GitHub Releases에서 <strong>Windows EXE</strong>를 받아 실행하면 즉시 정상 캡처됩니다.
+              브라우저 보안 정책상 외부 사이트 프레임(iframe) 내부에서는 화면 오디오 캡처가 제한됩니다. 안내 카드의 <strong>새 탭(독립 창)에서 열기</strong> 버튼을 누르거나 GitHub Releases에서 <strong>Windows 관리자 EXE</strong>를 받아 실행하면 즉시 정상 캡처됩니다.
             </div>
           </div>
         </div>
@@ -581,7 +580,6 @@
     </main>
 
     <script>
-      // Scroll progress + active nav highlighting
       const progressBar = document.getElementById('progressBar');
       const sections = Array.from(document.querySelectorAll('.section'));
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
@@ -609,14 +607,12 @@
         progressBar.style.width = pct + '%';
       });
 
-      // Accordion toggles
       document.querySelectorAll('.accordion-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           btn.parentElement.classList.toggle('open');
         });
       });
 
-      // Theme toggle
       document.getElementById('themeToggle').addEventListener('click', () => {
         document.documentElement.classList.toggle('light');
       });
