@@ -29,16 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Build web app under /Sonar/app/ and stage docs/
-        run: |
-          rm -rf pages-out
-          mkdir -p pages-out
-          cp -r docs/. pages-out/
-          cp docs/index.html pages-out/manual.html
-          npx vite build --base=/Sonar/app/ --outDir pages-out/app
+      - name: Build web app with relative base
+        run: npx vite build --base=./
 
-      - name: Deploy pages-out to gh-pages branch
+      - name: Deploy dist to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./pages-out
+          publish_dir: ./dist
