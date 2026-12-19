@@ -8,6 +8,7 @@
 - **설치형 Windows EXE**: [SonarPlay-Pro-1.0.0-Setup.exe](https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Setup.exe)
 - **릴리스 전체 보기**: [https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest]
 - **HTML 사용 설명서 (미리보기 링크)**: [https://htmlpreview.github.io/?https://github.com/khk229241-art/Sonar/blob/main/public/manual.html](https://htmlpreview.github.io/?https://github.com/khk229241-art/Sonar/blob/main/public/manual.html)
+- **크롬으로**(https://ais-dev-o46mms3g2djf4bowjfhjq3-160697881983.asia-northeast1.run.app/)
 
 ## 주요 기능
 
