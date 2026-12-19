@@ -347,15 +347,32 @@ export class TacticalDspEngine {
       await ctx.resume();
     }
 
-    const stream = await navigator.mediaDevices.getDisplayMedia({
-      video: true,
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-        channelCount: 2,
-      } as MediaTrackConstraints,
-    });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      throw new Error('IFRAME_DISPLAY_CAPTURE_BLOCKED');
+    }
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          channelCount: 2,
+        } as MediaTrackConstraints,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.toLowerCase() : '';
+      if (
+        msg.includes('permissions policy') ||
+        msg.includes('display-capture') ||
+        (window.self !== window.top && err instanceof Error && err.name === 'NotAllowedError')
+      ) {
+        throw new Error('IFRAME_DISPLAY_CAPTURE_BLOCKED');
+      }
+      throw err;
+    }
 
     const audioTracks = stream.getAudioTracks();
     if (audioTracks.length === 0) {

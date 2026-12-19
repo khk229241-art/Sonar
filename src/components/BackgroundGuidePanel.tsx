@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Cpu, Download, Headphones, Radio, ShieldAlert } from 'lucide-react';
+import { Check, Copy, Cpu, Download, ExternalLink, Headphones, Radio, ShieldAlert } from 'lucide-react';
 import { downloadApoConfig, generateEqualizerApoConfig } from '../audio/epoExporter';
 import { AudioSourceMode, DspParams } from '../types/audio';
 
@@ -26,6 +26,8 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
   const [panelImgFailed, setPanelImgFailed] = useState(false);
   const apoText = generateEqualizerApoConfig(params);
   const isLive = sourceMode === 'display_audio' || sourceMode === 'mic_loopback';
+  const isPolicyBlocked = captureError === 'IFRAME_DISPLAY_CAPTURE_BLOCKED';
+  const standaloneAppUrl = typeof window !== 'undefined' ? window.location.href : '/';
 
   const handleCopy = async () => {
     try {
@@ -70,17 +72,45 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
       </div>
 
       {captureError && (
-        <div className="bg-rose-950/50 border border-rose-500/50 rounded-lg p-4 flex items-start gap-3 text-sm text-rose-200">
-          <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold">오디오 연결 안내</div>
-            <div className="text-xs text-rose-300 mt-0.5">{captureError}</div>
+        <div className="bg-amber-950/40 border border-amber-500/50 rounded-lg p-5 space-y-3 text-sm text-amber-100">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="font-semibold">
+                {isPolicyBlocked
+                  ? '미리보기 창(iframe) 보안 정책으로 화면 오디오 직접 캡처가 차단되었습니다'
+                  : '오디오 연결 안내'}
+              </div>
+              <div className="text-xs text-amber-200/90 leading-relaxed">
+                {isPolicyBlocked
+                  ? 'AI Studio 미리보기 프레임 내부에서는 브라우저가 display-capture 권한을 막습니다. 아래 버튼으로 독립 탭(새 창)에서 열거나 Windows EXE를 실행하면 제한 없이 바로 연결되며, 지금 창에서도 가상 케이블 입력 또는 EqualizerAPO 적용이 가능합니다.'
+                  : captureError}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 pl-8">
+            <a
+              href={standaloneAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 text-xs font-semibold rounded-md bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors inline-flex items-center gap-1.5"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              새 탭(독립 창)에서 열어 바로 오디오 캡처하기
+            </a>
+            <button
+              type="button"
+              onClick={onStartLoopbackCapture}
+              className="px-3.5 py-2 text-xs font-semibold rounded-md border border-slate-600 bg-[#0B0E14] text-slate-100 hover:border-cyan-400 transition-colors"
+            >
+              가상 케이블 / 마이크 루프백 연결 시도
+            </button>
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* Method 1: Real-time Browser Audio Thread */}
         <div className="bg-[#131722] border border-slate-800/90 rounded-lg p-6 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -94,7 +124,7 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
             <ol className="space-y-3 text-sm text-slate-300 leading-relaxed">
               <li>
                 <span className="font-mono text-cyan-400 mr-2">01.</span>
-                <strong>시스템/게임 오디오 캡처</strong>를 누른 뒤 공유 창에서 <strong>전체 화면</strong>(또는 실행 중인 게임 창)을 고르고 <strong>&quot;시스템 오디오 공유&quot;</strong>를 체크하세요.
+                <strong>독립 창</strong> 또는 <strong>Windows EXE</strong>에서 <strong>시스템/게임 오디오 캡처</strong>를 누른 뒤 공유 창에서 <strong>전체 화면</strong>을 고르고 <strong>&quot;시스템 오디오 공유&quot;</strong>를 체크하세요.
               </li>
               <li>
                 <span className="font-mono text-cyan-400 mr-2">02.</span>
@@ -137,9 +167,7 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
           </div>
         </div>
 
-        {/* Method 2: Windows Kernel EqualizerAPO Export (<1ms latency) */}
         <div className="bg-[#131722] border border-slate-800/90 rounded-lg overflow-hidden flex flex-col justify-between">
-          {/* Hardware Banner Strip */}
           <div className="relative h-28 overflow-hidden border-b border-slate-800">
             {!panelImgFailed ? (
               <img

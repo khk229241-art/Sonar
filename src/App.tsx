@@ -153,6 +153,26 @@ export default function App() {
     }
   }, []);
 
+  const handleResetAllSettings = useCallback(() => {
+    tacticalSoundGen.stopCombatSimulation();
+    tacticalSoundGen.stopCalibrationBeacon();
+    dspEngine.stopExternalCapture();
+    setCaptureError(null);
+    setDspParams({ ...DEFAULT_DSP_PARAMS });
+    setActivePresetId('all_games');
+    setCustomPresets([]);
+    setHearingProfile(null);
+    setSelectedScenarioId('delta_armored_flank');
+    try {
+      localStorage.removeItem(STORAGE_PARAMS_KEY);
+      localStorage.removeItem(STORAGE_PRESET_KEY);
+      localStorage.removeItem(STORAGE_CUSTOM_PRESETS_KEY);
+      localStorage.removeItem(STORAGE_PROFILE_KEY);
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const handleStartSystemCapture = useCallback(async () => {
     setCaptureError(null);
     tacticalSoundGen.stopCombatSimulation();
@@ -239,6 +259,7 @@ export default function App() {
             onSelectScenario={handleSelectScenario}
             onToggleCombatSim={handleToggleCombatSim}
             onToggleLiveCapture={handleToggleLiveCapture}
+            onResetAllSettings={handleResetAllSettings}
             onOpenCalibration={() => setActiveTab('calibration')}
             onOpenBackgroundGuide={() => setActiveTab('background')}
           />

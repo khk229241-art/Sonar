@@ -42,7 +42,9 @@ function startStaticServer(distDir) {
 }
 
 async function createWindow() {
-  const distDir = path.join(__dirname, '..', 'dist');
+  const localDist = path.join(__dirname, 'dist');
+  const parentDist = path.join(__dirname, '..', 'dist');
+  const distDir = fs.existsSync(localDist) ? localDist : parentDist;
   const appUrl = await startStaticServer(distDir);
 
   session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {

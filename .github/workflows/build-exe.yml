@@ -13,6 +13,8 @@ permissions:
 jobs:
   build-windows-exe:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
 
     steps:
       - name: Checkout repository
@@ -32,8 +34,11 @@ jobs:
       - name: Install Electron packager
         run: npm install --no-save --legacy-peer-deps electron electron-builder
 
+      - name: Prepare clean Electron staging folder
+        run: node electron/prepare-stage.mjs
+
       - name: Build Windows EXE (Portable & Installer)
-        run: npx electron-builder --config electron/builder.json --win --publish never
+        run: npx electron-builder --projectDir electron-stage --win --publish never
 
       - name: Upload EXE Artifacts
         uses: actions/upload-artifact@v4
@@ -53,7 +58,7 @@ jobs:
             - **무설치 포터블 실행 파일**: `SonarPlay-Pro-1.0.0-portable.exe` (설치 없이 바로 실행)
             - **설치형 실행 파일**: `SonarPlay-Pro-1.0.0-setup.exe`
             - **HTML 사용 설명서 (웹)**: https://khk229241-art.github.io/Sonar/manual.html
-            - **HTML 사용 설명서 (파일 다운로드)**: 아래 첨부된 `manual.html`을 클릭해 브라우저로 열 수 있습니다.
+            - **HTML 사용 설명서 (파일 첨부)**: 아래 `manual.html`을 받아 브라우저로 바로 열 수 있습니다.
             - **지원 게임**: 모든 PC 게임 공통, 델타 포스, 서든어택, 발로란트, 배틀그라운드, CS2, 에이펙스, 타르코프
           files: |
             release/*.exe

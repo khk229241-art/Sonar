@@ -45,6 +45,7 @@ interface DspMixerPanelProps {
   onSelectScenario: (id: CombatScenarioId) => void;
   onToggleCombatSim: () => void;
   onToggleLiveCapture: () => void;
+  onResetAllSettings: () => void;
   onOpenCalibration: () => void;
   onOpenBackgroundGuide: () => void;
 }
@@ -112,6 +113,7 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
   onSelectScenario,
   onToggleCombatSim,
   onToggleLiveCapture,
+  onResetAllSettings,
   onOpenCalibration,
   onOpenBackgroundGuide,
 }) => {
@@ -124,6 +126,7 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
   const [showProEq, setShowProEq] = useState(false);
   const [isAddingGame, setIsAddingGame] = useState(false);
   const [newGameName, setNewGameName] = useState('');
+  const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const drawPipCanvas = (tel: AudioTelemetry, bypass: boolean) => {
@@ -558,6 +561,36 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
             >
               <Plus className="w-3.5 h-3.5" />내 게임 추가
             </button>
+            {!confirmResetAll ? (
+              <button
+                type="button"
+                onClick={() => setConfirmResetAll(true)}
+                className="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-300 hover:text-rose-300 hover:border-rose-500/50 transition-colors whitespace-nowrap flex items-center gap-1"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                설정 전체 초기화
+              </button>
+            ) : (
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResetAllSettings();
+                    setConfirmResetAll(false);
+                  }}
+                  className="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-rose-600 hover:bg-rose-500 text-white transition-colors whitespace-nowrap"
+                >
+                  초기화 확정
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmResetAll(false)}
+                  className="px-2 py-1.5 text-xs text-slate-400 hover:text-slate-200 whitespace-nowrap"
+                >
+                  취소
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
