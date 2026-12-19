@@ -484,6 +484,15 @@ export const DspMixerPanel: React.FC<DspMixerPanelProps> = ({
               <Compass className="w-4 h-4 text-cyan-400" />
               3. 360° 화면 돌려 내 귀 보정
             </button>
+
+            <a
+              href="./manual.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2.5 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-300 hover:text-white hover:border-slate-500 transition-colors whitespace-nowrap shrink-0"
+            >
+              HTML 설명서
+            </a>
           </div>
         </div>
 

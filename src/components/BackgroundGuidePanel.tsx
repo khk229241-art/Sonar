@@ -39,13 +39,34 @@ export const BackgroundGuidePanel: React.FC<BackgroundGuidePanelProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#131722] border border-slate-800/90 rounded-lg p-6 space-y-2">
-        <h1 className="text-xl font-semibold text-slate-50 tracking-tight">
-          모든 PC 게임 백그라운드 동시 실행 &amp; 초저지연 연결
-        </h1>
-        <p className="text-sm text-slate-400 leading-relaxed">
-          델타 포스, 서든어택, 발로란트, 배틀그라운드, 스팀·넥슨·라이엇 등 어떤 게임이든 창을 최소화한 상태로 실시간 발소리 증폭을 유지할 수 있습니다.
-        </p>
+      <div className="bg-[#131722] border border-slate-800/90 rounded-lg p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <h1 className="text-xl font-semibold text-slate-50 tracking-tight">
+            모든 PC 게임 백그라운드 동시 실행 &amp; 초저지연 연결
+          </h1>
+          <p className="text-sm text-slate-400 leading-relaxed">
+            델타 포스, 서든어택, 발로란트, 배틀그라운드, 스팀·넥슨·라이엇 등 어떤 게임이든 창을 최소화한 상태로 실시간 발소리 증폭을 유지할 수 있습니다.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="./manual.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 text-xs font-semibold rounded-md border border-cyan-500/50 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition-colors whitespace-nowrap"
+          >
+            HTML 사용 설명서 열기
+          </a>
+          <a
+            href="https://github.com/khk229241-art/Sonar/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 text-xs font-medium rounded-md border border-slate-700 bg-[#0B0E14] text-slate-200 hover:border-slate-500 transition-colors whitespace-nowrap"
+          >
+            GitHub Releases EXE
+          </a>
+        </div>
       </div>
 
       {captureError && (

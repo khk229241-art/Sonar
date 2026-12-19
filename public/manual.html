@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SonarPlay Pro — 공식 HTML 사용 설명서</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --panel: #131722;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --cyan: #22d3ee;
+        --emerald: #34d399;
+        --amber: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px 24px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .nav-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+      }
+      .btn:hover {
+        opacity: 0.88;
+      }
+      .btn-primary {
+        background: var(--cyan);
+        color: #082f49;
+      }
+      .btn-secondary {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      h1 {
+        font-size: 28px;
+        margin: 28px 0 10px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+        color: var(--cyan);
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 28px;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+      }
+      .step-num {
+        font-family: ui-monospace, monospace;
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 20px;
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+      li + li {
+        margin-top: 8px;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+        background: #080b10;
+        border: 1px solid var(--border);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: var(--cyan);
+      }
+      .warn {
+        border-color: rgba(251, 191, 36, 0.45);
+      }
+      .warn h2 {
+        color: var(--amber);
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      footer a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">SonarPlay Pro · 사용 설명서</div>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="./index.html">앱 화면으로 이동</a>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/khk229241-art/Sonar/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Windows EXE 다운로드 (GitHub Releases)
+          </a>
+        </div>
+      </header>
+
+      <h1>피시방 발소리 키우기 &amp; 360° 사운드플레이 가이드</h1>
+      <p class="lead">
+        델타 포스, 서든어택, 발로란트, 배틀그라운드, CS2 등 모든 PC 게임의 발소리와 총소리를 실시간 초저지연으로 분리하고 내 귀에 맞게 자동 최적화하는 방법입니다.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="step-num">STEP 01</div>
+          <h2>게임 프리셋 선택</h2>
+          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
+            상단 프리셋 바에서 플레이할 게임(<strong>델타 포스</strong>, <strong>서든어택</strong>, <strong>발로란트</strong>, <strong>배틀그라운드</strong> 등)을 선택하세요. 목록에 없는 게임은 <strong>모든 게임 공통</strong>을 고르거나 <strong>+ 내 게임 추가</strong>로 이름을 직접 저장할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">STEP 02</div>
+          <h2>실시간 게임 오디오 연결</h2>
+          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
+            <strong>1. 실시간 게임 소리 연결</strong> 버튼을 누르고 공유 창에서 <strong>전체 화면</strong>(또는 게임 창) 선택 후 <strong>시스템 오디오 공유</strong>를 체크하세요. EXE 버전에서는 창을 최소화해도 백그라운드 스레드에서 지연 없이 돌아갑니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">STEP 03</div>
+          <h2>360° 화면 돌려 내 귀 보정</h2>
+          <p style="font-size: 14px; color: #cbd5e1; margin: 0">
+            <strong>360° 방향 인식 보정</strong> 탭에서 <strong>6라운드 자동 보정 시작</strong>을 누르세요. 들리는 소리 방향으로 마우스/드래그/A·D 키로 화면을 돌린 뒤 <code>Space</code>로 확정하면 앞뒤 귓바퀴 단서와 좌우 밸런스가 자동 최적화됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px">
+        <h2>실전 게임별 추천 사운드플레이 세팅</h2>
+        <ul>
+          <li>
+            <strong>델타 포스 (Delta Force)</strong>: 전차·포격 등 75Hz~520Hz 저중역 웅웅거림을 강하게 깎고 3.2kHz 건물 침투 발소리를 증폭합니다.
+          </li>
+          <li>
+            <strong>서든어택 (Sudden Attack)</strong>: 3.2kHz 고스트스텝·폭탄 설치·무기 스왑 금속음을 최대화하고 TRG/AK 단발 폭음을 1ms 리미터로 제어합니다.
+          </li>
+          <li>
+            <strong>발로란트 / CS2 / 배틀그라운드 / 타르코프</strong>: 각 게임 교전 환경에 맞춰 총성 압축률과 좌우 M/S 공간 분리폭이 프리셋에 최적화되어 있습니다.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px">
+        <h2>Windows 시스템 전역 &lt;1ms 초저지연 적용 (EqualizerAPO)</h2>
+        <ol>
+          <li>SonarPlay Pro에서 <strong>360° 방향 인식 보정</strong>을 완료해 내 귀 맞춤 커브를 생성합니다.</li>
+          <li>콘솔 우측의 <strong>Windows EqualizerAPO 파일 저장 (.txt)</strong> 버튼을 눌러 <code>SonarPlay_Pro_APO.txt</code>를 내려받습니다.</li>
+          <li>EqualizerAPO 설치 폴더(<code>C:\Program Files\EqualizerAPO\config\config.txt</code>)에 내용을 붙여넣으면 브라우저를 켜두지 않아도 1ms 미만 지연으로 모든 게임에 상시 적용됩니다.</li>
+        </ol>
+      </div>
+
+      <div class="card warn">
+        <h2>주의사항 및 문제 해결</h2>
+        <ul>
+          <li>
+            <strong>소리가 두 번(메아리처럼) 들릴 때</strong>: Windows 볼륨 믹서에서 게임 원본 소리를 음소거하거나 낮추고, SonarPlay Pro의 출력만 이어폰으로 들리게 설정하세요.
+          </li>
+          <li>
+            <strong>블루투스 이어폰 방향감이 이상할 때</strong>: Windows 소리 설정에서 <code>Hands-Free AG Audio</code> 장치를 비활성화하고 <code>Stereo</code> 재생 장치만 사용하세요.
+          </li>
+        </ul>
+      </div>
+
+      <footer>
+        <span>SonarPlay Pro · Precision Tactical Soundplay</span>
+        <span>
+          저장소:
+          <a href="https://github.com/khk229241-art/Sonar" target="_blank" rel="noopener noreferrer">
+            github.com/khk229241-art/Sonar
+          </a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
