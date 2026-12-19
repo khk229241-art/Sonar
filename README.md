@@ -10,7 +10,7 @@
 - **설치형 Windows EXE**: [SonarPlay-Pro-1.0.0-Setup.exe](https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Setup.exe)
 - **전체 무설치 ZIP 패키지**: [SonarPlay-Pro-1.0.0-Win64.zip](https://github.com/khk229241-art/Sonar/releases/download/v1.0.0-latest/SonarPlay-Pro-1.0.0-Win64.zip)
 - **릴리스 전체 보기**: [https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest](https://github.com/khk229241-art/Sonar/releases/tag/v1.0.0-latest)
-- {exe 추천}
+- {설치형-exe 추천/ 아직 개선 중}
 ---
 
 ## 🛡️ Windows의 PC 보호(SmartScreen) 및 백신 일시 해제 & 다시 켜기 가이드
