@@ -1,0 +1,6 @@
+{
+  "name": "SonarPlay Pro",
+  "description": "실시간 초저지연 게임 사운드플레이 증폭기 및 360도 방향 인식 자동 보정 콘솔",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

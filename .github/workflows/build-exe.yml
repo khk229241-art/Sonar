@@ -1,0 +1,50 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install web dependencies
+        run: npm install
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Install Electron packager
+        run: npm install --no-save electron electron-builder
+
+      - name: Build Windows EXE (Portable & Installer)
+        run: npx electron-builder --config electron/builder.json --win --publish never
+
+      - name: Upload EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SonarPlay-Pro-Windows-EXE
+          path: release/*.exe
+
+      - name: Publish GitHub Release with EXE
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: SonarPlay Pro v1.0.${{ github.run_number }} (Windows EXE)
+          files: release/*.exe
+          generate_release_notes: true
